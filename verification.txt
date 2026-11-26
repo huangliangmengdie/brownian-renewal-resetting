@@ -1,0 +1,41 @@
+布朗搜索的重置时钟 · 验证和查新记录
+2026-11-26
+
+模型
+目标在开始时抽取并固定。每次失败后立即回到原点。各轮的重置时限独立同分布、严格为正、几乎处处有限，与扩散过程和目标相互独立。生成元采用 DΔ；一维位移的方差是 2Dt。
+
+此前已经公开的结果
+Evans 与 Ray 在 2025 年 PRL 给出共轭目标密度正比于单轮命中概率的平方，包括高维球形靶。作者接受稿式 (15) 至 (17) 说明一般的全局最小性尚待证明，并测试了两个参数族。使用本成果时应保留这一归属。
+https://doi.org/10.1103/2wpq-gl2j
+https://arxiv.org/html/2410.01941v2
+
+Yorke 与 Valyu DeepResearch 的公开手稿在一维证明全局最优性、时钟分布的唯一性和对称核的平方余项，还研究了有限马尔可夫链。手稿最后一段专门提到一维以外的扩散及边界条件。这是一维结论的直接在先工作。Emberhall 另有一维证明。两份工作均有公开源码。
+https://github.com/valyuAI/research/blob/83736f4a4167748fa51aedb7c0ff7deee7b0fe31/physics/statistical-physics/stochastic-resetting/conjugate-restart/paper.tex
+https://github.com/Someblueman/emberhall/blob/cae20d73849b52589d4012ef5494619483257611/projects/conjugate-reset-global-minimum/proof.md
+
+Kuśmierz 与 Toyoizumi 的时钟按搜索开始后的绝对时间运行。他们得到平均时间正比于目标距离的二阶矩，系数约为 1.97。Pinsky 研究过依赖粒子所在位置的重置率。上述两种机制允许依赖本研究模型没有使用的信息。
+https://doi.org/10.1103/PhysRevE.100.032110
+https://arxiv.org/abs/1805.00320
+
+数学依据
+Frank 与 Seiringer 的非局域基态表示中已有相关平方余项，Andrews 与 Mallows 已给出正态尺度混合的经典判别。两种方法的来源见手稿。
+https://arxiv.org/abs/0803.0503
+https://doi.org/10.1111/j.2517-6161.1974.tb00989.x
+
+查新边界
+检索使用 arXiv 编号、DOI、作者名、论文标题和组合关键词，包括 conjugate target/restart, global optimality, sphere, radial kernel, transient diffusion, Lomax, gamma mixture, scale-free resetting, competitive ratio, worst prior 和 second moment。另检查了原论文的前向引文题录（OpenAlex、Semantic Scholar），GitHub 代码、议题和公开形式化研究库。对上列最接近的工作检查了实际文本。
+本次查到的直接先例涵盖一维全局最优性及该维度的平方余项。此次检索未发现相同球形靶模型的高维全局证明，或同一时钟类和量词顺序下最坏归一化代价等于 4 的已有结论。未公开成果、数据库索引延迟和使用其他术语的文献仍可能影响优先权。稿件未经同行评审。
+
+复现
+在本目录安装 lean-toolchain 指定的 Lean 版本（4.27.0）。lakefile.toml 将 mathlib 固定到 a3a10db0e9d66acbebf76c5e6a135066525ac900。
+    lake update
+    lake exe cache get
+    lake env lean -DwarningAsError=true ResetOptimality.lean
+    lake env lean -DwarningAsError=true BrownianKernel.lean
+    lake env lean -DwarningAsError=true SharpConstant.lean
+
+ResetOptimality.lean 检查对称核在积测度上的精确平方余项、全局下界，以及有限成本时的等号条件。非负扩展实数版本允许无穷积分。
+BrownianKernel.lean 检查一维核作用在指数函数上的勒贝格积分，涵盖所有 D>0、λ>0、x≥0。
+同一文件还检查三维球靶的径向核积分，包括径向体积元及命中折扣因子，涵盖任意球半径 a>0。
+SharpConstant.lean 检查显式例子的比值上确界为 4，以及从任意正尺度的上界取极限的步骤。
+随机过程与积分核的对应、高维径向方程和具体时钟的概率模型在 PDF 中给出解析证明。上述形式证明和文献优先权是独立事项。

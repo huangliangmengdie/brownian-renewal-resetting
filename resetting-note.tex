@@ -1,0 +1,434 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[hmargin=0.95in,vmargin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Brownian search with renewal resetting: the sharp worst-prior factor four and a radial kernel}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\erfc}{erfc}
+\title{The sharp worst-prior factor four in Brownian search with renewal resetting}
+\author{Research note}
+\date{November 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a Brownian search on the line with a fixed target drawn from any distance
+law $W$, the infimum of the mean detection time over renewal clocks is at most
+$4\E_W[X^2]/D$. The factor four is sharp even for smooth target densities.
+Finite mean search time is attainable exactly for priors with finite second moment.
+The lower examples follow from the one-dimensional conjugate-law theorem of
+Yorke and Valyu DeepResearch, who proved global optimality, uniqueness and an
+exact cost remainder for the targets of Evans and Ray. A second public proof
+appears in the Emberhall project. We identify explicit optimal clocks for
+Lomax distance priors and use these to approach the sharp factor four. We
+also derive the radial kernel for a sphere of positive radius in every
+dimension $d\ge2$, including cases where the unrestarted search can escape
+forever. This yields the global conjugate-law bound in that geometry.
+\end{abstract}
+
+\section{Model and result}
+A Brownian particle with generator $D\Delta$, $D>0$, starts at the origin. A
+target center is drawn once and stays fixed throughout the search. In dimension
+$d\geq 2$ the particle detects a sphere of radius $a>0$ on first contact.
+Write $x>a$ for the distance from the origin to the center. In dimension $d=1$
+we take a point target, $a=0$, and $x>0$ is its distance from the origin.
+Write $m(\dd x)=x^{d-1}\dd x$ on $I=(a,\infty)$.
+A target distribution below specifies the law of this distance with respect to
+$m$. Directions can be taken uniform by rotational invariance. The surface
+area of the unit sphere is absorbed in the normalization.
+
+At the start of every attempt draw a fresh deadline $T$ from a probability law
+on $(0,\infty)$, independently of the Brownian path and the target. On failure to
+detect the target by that deadline, reset the particle to the origin instantly.
+Independence applies to the Brownian increments and clocks in successive attempts.
+This class includes atoms and clocks of infinite mean.
+Let $H_x$ be the first detection time of a single Brownian path with initial
+separation $x$ and let
+\[
+ f(x)=\Prob(H_x\le T),\qquad A(x)=\E[\min(H_x,T)].
+\]
+Each $f(x)$ is strictly positive. Conditional on $x$, the mean total search
+time is $A(x)/f(x)$, including an infinite value. Indeed the expected duration
+of attempt $n$, counted as zero when it is never started, is
+$(1-f(x))^{n-1}A(x)$. Write $J_w(T)$ for the mean of this total time under a
+target-distance density $w$ relative to $m$. For a general distance law $W$
+we use $J_W(T)=\int A(x)/f(x)\,W(\dd x)$. A target at $x=0$ in dimension
+one is found immediately.
+
+\begin{theorem}[Sharp worst-prior constant on the line]\label{thm:worst}
+For every probability law $W$ on $[0,\infty)$, with $X\sim W$,
+\begin{equation}
+ \frac{\E_W[X^2]}{2D}\ \le\ \inf_T J_W(T)\
+ \le\ \frac{4\E_W[X^2]}{D}. \label{eq:arbitrary}
+\end{equation}
+The upper constant is sharp in the following order of optimization:
+\begin{equation}
+ \sup_{W:\,0<\E_W[X^2]<\infty}
+ \frac{D\,\inf_T J_W(T)}{\E_W[X^2]}=4 . \label{eq:worst}
+\end{equation}
+The clock can be chosen for the given prior. A family of smooth Lomax
+densities approaches the supremum. A clock of finite average search time
+exists if and only if $\E_W[X^2]<\infty$.
+\end{theorem}
+The proof appears after the exact solution for the Lomax family. We first
+establish the kernel identity that supplies the matching lower example.
+
+For $x,y\in I$ put
+\begin{equation}
+ K(x,y)=\frac{1}{D}\int_a^{\min(x,y)} z^{1-d}\dd z,\qquad
+ (Kf)(x)=\int_I K(x,y)f(y)m(\dd y). \label{eq:kernel}
+\end{equation}
+This kernel is positive and symmetric. In one dimension $K(x,y)=\min(x,y)/D$.
+The following one-dimensional identity and equality result are due to
+Yorke and Valyu DeepResearch \cite{yorke}. The Emberhall project also gives
+a proof of the one-dimensional global theorem \cite{ember}. The radial formula
+\eqref{eq:kernel} extends the argument to a sphere of positive radius.
+
+\begin{theorem}\label{thm:global}
+Fix a reference deadline $T_*$ with success profile $g$, and suppose
+$0<Z=\int_I g^2\dd m<\infty$. For its conjugate density $w=g^2/Z$ and every
+admissible deadline $T$ with profile $f$,
+\begin{align}
+ J_w(T) &= B_g+\frac{1}{2Z}\iint_{I^2}K(x,y)
+ \frac{(g(x)f(y)-g(y)f(x))^2}{f(x)f(y)}\,
+ m(\dd x)m(\dd y), \label{eq:remainder}\\
+ B_g&=\frac1Z\iint_{I^2} K(x,y) g(x)g(y)\,m(\dd x)m(\dd y).
+ \label{eq:bound}
+\end{align}
+These are identities of nonnegative extended real numbers. If $B_g<\infty$,
+$T_*$ is a global minimizer and equality in the lower bound holds precisely
+for clocks whose profiles equal $g$ almost everywhere. For the one-dimensional
+point target this determines the clock law uniquely. If $B_g=\infty$, every
+admissible clock has infinite average search time.
+\end{theorem}
+
+\section{Proof}
+\begin{lemma}\label{lem:kernel}
+The mean duration of one attempt satisfies $A=Kf$.
+\end{lemma}
+\begin{proof}
+First fix a deterministic deadline $t>0$. Write $f_t(x)=\Prob(H_x\le t)$ and
+$A_t(x)=\int_0^t(1-f_u(x))\dd u$. For $s>0$ let
+$h_s(x)=\E[e^{-sH_x}]$, with $e^{-s\infty}=0$.
+The radial backward equation, with boundary value $h_s(a)=1$ and decay at
+infinity, reads
+\[
+ D(x^{d-1}h_s'(x))'=s x^{d-1}h_s(x).
+\]
+For $d\ge2$ its decaying solution is
+$h_s(x)=(x/a)^\nu K_\nu(x\sqrt{s/D})/K_\nu(a\sqrt{s/D})$,
+where $\nu=1-d/2$ and $K_\nu$ denotes the modified Bessel function
+\cite{radial}. For the one-dimensional point target,
+$h_s(x)=\exp(-x\sqrt{s/D})$. In either case exponential decay of the solution
+and its derivative gives $x^{d-1}h_s'(x)\to0$ as $x\to\infty$.
+Integrate the backward equation from $u$ to infinity, multiply by
+$u^{1-d}/D$, and integrate $u$ from $a$ to $x$. Tonelli's theorem gives
+\[
+ (K h_s)(x)=(1-h_s(x))/s .
+\]
+The Laplace transforms in $t$ of $f_t(x)$ and $A_t(x)$ are $h_s(x)/s$
+and $(1-h_s(x))/s^2$, respectively. Tonelli's theorem now gives the same
+transform for $(Kf_t)(x)$ and $A_t(x)$. Uniqueness of the Laplace transform
+gives equality for almost every $t$. Both sides are nondecreasing in $t$ and
+$A_t(x)$ is continuous, so squeezing between points of equality extends the
+identity to every $t>0$. Averaging over the law of $T$ and applying Tonelli's
+theorem gives $A=Kf$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:global}]
+The renewal calculation and Lemma~\ref{lem:kernel} give
+\[
+ ZJ_w(T)=\iint K(x,y)g(x)^2\frac{f(y)}{f(x)}\,m(\dd x)m(\dd y).
+\]
+Exchange $x$ and $y$ and average the two nonnegative integrals. The scalar
+identity
+\[
+ \frac{g(x)^2 f(y)}{f(x)}+\frac{g(y)^2f(x)}{f(y)}
+ =2g(x)g(y)+\frac{(g(x)f(y)-g(y)f(x))^2}{f(x)f(y)}
+\]
+proves \eqref{eq:remainder}, even when an integral diverges.
+For $f=g$ the remainder vanishes. When $B_g$ is finite, strict positivity of
+$K$ on $I^2$ and Fubini's theorem show that equality requires $f=cg$ almost
+everywhere with $c>0$. As $x\downarrow a$ the hitting time $H_x$ tends to zero
+in probability. Indeed $h_s(x)\to1$ in the explicit formula above, and
+$\Prob(H_x>t)\le(1-h_s(x))/(1-e^{-st})$. Since the clocks are positive
+almost surely, both profiles tend to one at $a$ and $c=1$.
+
+For $d=1$ the reflection principle yields
+\[
+ f(x)=\E\!\left[\erfc\left(\frac{x}{\sqrt{4DT}}\right)\right]
+     =\Prob\bigl(\lvert\sqrt{2DT}\,N\rvert\ge x\bigr),
+\]
+where $N$ is a standard normal independent of $T$. This profile is continuous
+in $x$. Equal profiles therefore give equal laws for the absolute values,
+and symmetry gives equal laws for the signed variables. The characteristic
+function of $\sqrt{2DT}\,N$ at $k$ is $\E[e^{-Dk^2T}]$. The Laplace
+transform thus determines the law of $T$. The positivity assumption excludes
+cost-free, zero-length attempts, which could otherwise be inserted between
+ordinary attempts.
+\end{proof}
+
+\paragraph{A three-dimensional example.}
+Let $b=x-a$ be the distance to the surface of a sphere of radius $a>0$,
+and suppose $b$ has the exponential density $2\lambda e^{-2\lambda b}$.
+A Poisson clock with rate $r=D\lambda^2$ is globally optimal, and its
+mean search time is
+\[
+ \frac{1}{D\lambda^2}\left(1+\frac{2}{a\lambda}\right).
+\]
+Indeed, the discounted hitting profile at this rate is
+$h_r(a+b)=a e^{-\lambda b}/(a+b)$. The radial measure $(a+b)^2\dd b$
+cancels the inverse square in $h_r^2$, giving the stated distance law.
+The conditional mean for this exponential clock is $(h_r^{-1}-1)/r$;
+averaging against the given density yields the formula.
+Here the minimizing law is unique. For every $s>0$, the transform of the
+three-dimensional hitting-time subprobability at $a+b$ equals $a/(a+b)$
+times that of the one-dimensional hitting time at $b$.
+By Laplace-transform uniqueness for finite measures this factor also
+relates their success profiles for every positive finite clock. Equality
+of the three-dimensional profiles thus identifies the one-dimensional
+profiles and hence the deadline laws.
+
+\section{Recovering a clock from a target distribution}
+For a supplied one-dimensional prior one can ask whether its normalized
+square root is the profile of any admissible clock. This is a normal
+scale-mixture problem \cite{am}.
+
+\begin{corollary}\label{cor:realize}
+Let $g:(0,\infty)\to(0,1]$ be continuously differentiable with
+$g(0+)=1$ and $g(\infty)=0$. It is a success profile if and only if
+$s\mapsto -g'(\sqrt{s})$ is completely monotone on $s>0$. Complete monotonicity
+means that all derivatives exist and their signs alternate, starting
+with a nonnegative function.
+\end{corollary}
+\begin{proof}
+Let $\eta$ be the law of $U=1/(4DT)$. Differentiating the reflection formula
+$g(x)=\E[\erfc(x\sqrt U)]$ gives
+\[
+ -g'(\sqrt s)=\frac{2}{\sqrt\pi}\int_0^\infty \sqrt u\,e^{-s u}\eta(\dd u).
+\]
+Differentiation is valid locally on $x>0$ by exponential domination. Conversely,
+Bernstein's theorem writes any completely monotone $-g'(\sqrt s)$ as
+$\int_{[0,\infty)} e^{-su}\rho(\dd u)$ for a positive measure $\rho$.
+Integrating at $s=x^2$ over $x>0$ gives one by the boundary values of $g$.
+Tonelli's theorem therefore excludes an atom of $\rho$ at zero and shows that
+$\eta(\dd u)=\sqrt\pi\,\rho(\dd u)/(2\sqrt u)$ is a probability measure.
+Draw $U$ from $\eta$ and set $T=1/(4DU)$. The derivative formula and the
+boundary values recover $g$.
+\end{proof}
+For example, take $w(x)\propto e^{-2c x^\beta}$ with $c>0$ and
+$0<\beta\le1$. Draw a positive random variable $L$ with Laplace transform
+$\E[e^{-xL}]=e^{-c x^\beta}$, the one-sided stable law for $\beta<1$
+and $L=c$ for $\beta=1$. Draw a fresh $L$ each attempt and an exponential
+deadline of rate $DL^2$ given $L$. Since $h_{DL^2}(x)=e^{-Lx}$, this law
+realizes $g(x)=e^{-cx^\beta}$ and achieves the finite global minimum.
+Finiteness follows from the stretched-exponential decay in \eqref{eq:bound}.
+For $\beta>1$, $-g'(\sqrt{s})$ increases near zero, so this profile cannot
+be realized. The minimizing clock for these latter priors is a separate question.
+
+\section{An explicit heavy-tailed target family}
+\begin{corollary}\label{cor:moment}
+For every conjugate one-dimensional point-target prior $w=g^2/Z$, let $X$
+denote the target distance. The optimal search time satisfies
+\[
+ \frac{\E_w[X^2]}{D}\ \le\ \min_T J_w(T)\
+ \le\ \frac{4\E_w[X^2]}{D}.
+\]
+In particular a finite optimum exists exactly when the target distance has
+a finite second moment.
+\end{corollary}
+\begin{proof}
+The profile $g$ decreases by the reflection formula. By symmetry and Tonelli,
+\[
+ DZB_g=2\int_{0<x<y}xg(x)g(y)\dd x\dd y
+ \ \ge\ \int_0^\infty y^2g(y)^2\dd y .
+\]
+For the upper bound fix $R>0$ and set $G_R(u)=\int_u^R g(y)\dd y$ for
+$0\le u\le R$. Integration by parts and Cauchy--Schwarz give
+\[
+ \int_0^R G_R(u)^2\dd u
+ =2\int_0^R u\,g(u)G_R(u)\dd u
+ \le 2\left(\int_0^R u^2 g(u)^2\dd u\int_0^R G_R(u)^2\dd u\right)^{1/2}.
+\]
+Now $DZB_g=\int_0^\infty(\int_u^\infty g(y)\dd y)^2\dd u$ by writing
+$\min(x,y)=\int_0^\infty\mathbf 1_{\{u<x\}}\mathbf 1_{\{u<y\}}\dd u$.
+The upper bound follows by monotone convergence as $R\to\infty$.
+\end{proof}
+
+\begin{corollary}\label{cor:lomax}
+In dimension one, fix $\ell>0$, $\alpha>1/2$ and use the Lomax distance density
+\[
+ w(x)=\frac{2\alpha-1}{\ell}(1+x/\ell)^{-2\alpha},\qquad x>0 .
+\]
+For $\alpha>3/2$ the unique optimal deadline law is obtained by drawing
+$L\sim\mathrm{Gamma}(\text{shape }\alpha,\text{rate }\ell)$ anew in each
+attempt and drawing an exponential deadline of rate $D L^2$ conditional on
+$L$. The exact optimal mean is
+\[
+ \inf_T J_w(T)=
+ \frac{\ell^2}{D}\,\frac{2\alpha-1}{(\alpha-1)^2(2\alpha-3)} .
+\]
+For $1/2<\alpha\le 3/2$ every admissible clock gives $J_w(T)=\infty$.
+\end{corollary}
+\begin{proof}
+At fixed $L$ the success probability is $h_{DL^2}(x)=e^{-Lx}$. Its gamma
+average is $g(x)=(1+x/\ell)^{-\alpha}$ and $Z=\ell/(2\alpha-1)$.
+As in Corollary~\ref{cor:moment}, equation \eqref{eq:bound} becomes
+\[
+ B_g=\frac1{DZ}\int_0^\infty\left(\int_u^\infty g(x)\dd x\right)^2\dd u .
+\]
+For $\alpha>1$ the inner integral equals
+$\ell(1+u/\ell)^{1-\alpha}/(\alpha-1)$. Its square is integrable precisely
+for $\alpha>3/2$, and direct integration gives the stated value. For
+$\alpha\le1$ the inner integral already diverges. Apply Theorem~\ref{thm:global}.
+\end{proof}
+For example, at $\alpha=2$ the optimal mean is $3\ell^2/D$, even though the
+optimal deadline has infinite mean because $\E[T]=D^{-1}\E[L^{-2}]=\infty$.
+All constant positive reset rates give an infinite average for this prior,
+since at a fixed rate $r$ the conditional mean grows as
+$(e^{x\sqrt{r/D}}-1)/r$.
+
+\section{A sharp bound for arbitrary distance laws}
+\begin{proof}[Proof of Theorem \ref{thm:worst}]
+For every clock, $f$ is nonincreasing, so for $x>0$
+\[
+ \frac{(Kf)(x)}{f(x)}
+ \ \ge\ \frac{1}{Df(x)}\int_0^x y f(y)\dd y
+ \ \ge\ \frac{x^2}{2D}.
+\]
+This proves the lower bound, including divergence when the second moment is
+infinite. For the upper bound take $\ell>0$ and, independently in each attempt,
+draw $L$ with gamma shape $3/2$ and rate $\ell$, followed by an exponential
+deadline of rate $DL^2$. The profile is $g_\ell(x)=(1+x/\ell)^{-3/2}$.
+Integrating $D(Kg_\ell)(x)=\int_0^x\int_u^\infty g_\ell(y)\dd y\dd u$
+and dividing by $g_\ell(x)$ gives the conditional total mean
+\[
+ M_\ell(x)=\frac4D\left[(x+\ell)^2-\sqrt\ell\,(x+\ell)^{3/2}\right].
+\]
+As $\ell\downarrow0$, $M_\ell(x)\to4x^2/D$. For $0<\ell\le\ell_0$ the
+bound $0\le M_\ell(x)\le4(x+\ell_0)^2/D$ is integrable for every $W$ with
+finite second moment. Dominated convergence gives the upper bound in
+\eqref{eq:arbitrary}; each fixed $\ell>0$ already yields a finite mean for
+such $W$. The limit need not specify an admissible limiting clock.
+
+Finally, the Lomax density in Corollary~\ref{cor:lomax} with $\alpha>3/2$ has
+$\E_W[X^2]=\ell^2/[(\alpha-1)(2\alpha-3)]$, by direct integration.
+Its exact optimum gives
+\[
+ \frac{D\,\inf_T J_W(T)}{\E_W[X^2]}
+ =\frac{2\alpha-1}{\alpha-1}\ \longrightarrow\ 4
+ \qquad(\alpha\downarrow3/2).
+\]
+This proves \eqref{eq:worst}.
+\end{proof}
+Choosing the clock first gives a different value:
+$\inf_T\sup_{W:\,0<\E_W[X^2]<\infty} D J_W(T)/\E_W[X^2]=\infty$.
+Indeed, fix $T$ with profile $f$ and use the point prior $W=\delta_x$.
+For $0<x<1$ the kernel gives
+$D J_{\delta_x}(T)\ge x\int_1^2 f(y)\dd y$ since $f(x)\le1$.
+The integral is positive, so division by $x^2$ and $x\downarrow0$ yield
+the claimed divergence.
+
+\section{Relation to prior work}
+Evans and Ray \cite{er} introduced the conjugate relation $w\propto g^2$ and
+interpreted the corresponding clocks as optimal. Immediately before their
+Eq.~(16) they distinguish their stationarity calculation from a minimum
+proof, and test two deadline families numerically. They also exhibit
+power-law conjugates and derive a finiteness threshold for an inverse-gamma
+clock. The public manuscript of Yorke and Valyu DeepResearch \cite{yorke},
+dated 17 October 2026, gives the one-dimensional Green-kernel identity,
+the exact nonnegative gap and clock-law uniqueness. A November proof in the
+Emberhall repository \cite{ember} treats the same one-dimensional optimum.
+These results are direct prior work on the line. Yorke and Valyu DeepResearch
+explicitly leave the boundary conditions for higher-dimensional diffusions
+open in their discussion. For the exterior radial model the exponentially
+discounted hitting profile has zero weighted derivative at infinity, giving
+the kernel in Lemma~\ref{lem:kernel} even for transient motion. The sharp
+worst-prior value in Theorem~\ref{thm:worst} and its explicit Lomax lower
+examples are the central claims of this note.
+For conjugate priors on the line the upper moment inequality is the classical
+dual Hardy inequality at exponent two. Its squared operator norm is four
+\cite{hardy}. The sharpness question for resetting additionally requires
+feasible clocks for arbitrary priors and a realizable family approaching the bound.
+The algebraic remainder is a quadratic ground-state representation, a
+standard technique in the theory of symmetric kernels \cite{fs}. Its role
+here follows from the one-attempt identity $A=Kf$. Earlier square-root
+optimization also appears for distributions of reset \emph{positions}
+\cite{em}. The clock in this note is independent of position and past failures.
+Absolute-time, trajectory-dependent and adaptive reset rules define different
+optimization problems. Ku\'smierz and Toyoizumi \cite{kt} obtain a numerical
+coefficient of approximately $1.97$ multiplying $\E[X^2]/D$ in a search with
+hazard proportional to the reciprocal of time since the entire search began.
+Their intervals depend on the absolute time of previous resets. In the class
+of Theorem~\ref{thm:worst} each attempt draws a fresh independent deadline
+from the same law.
+
+\paragraph{Formal verification.}
+The file \texttt{ResetOptimality.lean} contains Lean 4 proofs of the integral
+identity for symmetric kernels, the resulting global lower bound, and the
+finite-cost equality condition up to proportionality almost everywhere.
+Its extended nonnegative integral identity covers infinite costs. The file
+\texttt{BrownianKernel.lean} verifies the half-line identity
+\[
+ \int_0^\infty \frac{\min(x,y)}{D}\,e^{-\lambda y}\dd y
+ =\frac{1-e^{-\lambda x}}{D\lambda^2}\qquad (x\ge0,\ \lambda,D>0).
+\]
+In three dimensions the same file checks the radial kernel on the discounted
+hitting profile $a e^{-\lambda b}/(a+b)$ with the full radial measure, for
+all $a,D,\lambda>0$ and $b\ge0$ (\texttt{radialKernel\_exp}).
+The file \texttt{SharpConstant.lean} checks the supremum of the explicit
+ratio $(2\alpha-1)/(\alpha-1)$ for $\alpha>3/2$, its transfer to a score
+set satisfying the upper and witness hypotheses, and the vanishing-scale
+limit in the upper bound.
+The full radial Brownian kernel lemma, the reconstruction of the clock law,
+the Lomax calculation, and Theorem~\ref{thm:worst} have the analytic proofs
+above.
+
+\paragraph{Research provenance and license.}
+OpenAI Codex assisted in identifying prior work, developing proofs, drafting
+this note and writing the Lean formalizations. The formal coverage is
+described above. This working paper is available under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+For attribution use the project name Brownian Renewal Resetting.
+
+\begin{thebibliography}{9}
+\bibitem{er} M.~R. Evans and S.~Ray,
+\href{https://doi.org/10.1103/2wpq-gl2j}{Stochastic resetting prevails over
+sharp restart for broad target distributions},
+Phys.\ Rev.\ Lett.\ \textbf{134}, 247102 (2025).
+\href{https://arxiv.org/html/2410.01941v2}{Full text and supplement}.
+\bibitem{yorke} H.~Yorke and Valyu DeepResearch,
+\href{https://github.com/valyuAI/research/blob/83736f4a4167748fa51aedb7c0ff7deee7b0fe31/physics/statistical-physics/stochastic-resetting/conjugate-restart/paper.tex}{Global optimality of conjugate restart laws},
+public working manuscript, 17 October 2026.
+\bibitem{ember} Emberhall project,
+\href{https://github.com/Someblueman/emberhall/blob/cae20d73849b52589d4012ef5494619483257611/projects/conjugate-reset-global-minimum/proof.md}{Global optimality of the conjugate restart-time law in 1D Brownian search},
+public proof, November 2026.
+\bibitem{radial} M.~R. Evans and S.~N. Majumdar,
+\href{https://doi.org/10.1088/1751-8113/47/28/285001}{Diffusion with
+resetting in arbitrary spatial dimension},
+J.\ Phys.\ A \textbf{47}, 285001 (2014).
+\bibitem{hardy} G.~H. Hardy, J.~E. Littlewood and G.~P\'olya,
+\emph{Inequalities}, 2nd ed., Cambridge University Press, 1952, Theorem 327
+and its $L^2$ dual.
+\bibitem{fs} R.~L. Frank and R.~Seiringer,
+\href{https://doi.org/10.1016/j.jfa.2008.05.015}{Non-linear ground state
+representations and sharp Hardy inequalities},
+J.\ Funct.\ Anal.\ \textbf{255}, 3407--3430 (2008).
+\bibitem{em} M.~R. Evans and S.~N. Majumdar,
+\href{https://doi.org/10.1088/1751-8113/44/43/435001}{Diffusion with
+optimal resetting}, J.\ Phys.\ A \textbf{44}, 435001 (2011).
+\bibitem{am} D.~F. Andrews and C.~L. Mallows,
+\href{https://doi.org/10.1111/j.2517-6161.1974.tb00989.x}{Scale mixtures
+of normal distributions}, J.\ R.\ Stat.\ Soc.\ B \textbf{36}, 99--102 (1974).
+\bibitem{kt} {\L}.~Ku\'smierz and T.~Toyoizumi,
+\href{https://doi.org/10.1103/PhysRevE.100.032110}{Robust random search with
+scale-free stochastic resetting}, Phys.\ Rev.\ E \textbf{100}, 032110 (2019).
+\end{thebibliography}
+\end{document}
